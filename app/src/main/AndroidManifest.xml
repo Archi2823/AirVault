@@ -62,7 +62,6 @@
             android:name=".ManageProductsActivity"
             android:exported="false" />
 
-
         <activity
             android:name=".AdminOrderRequestDetailsActivity"
             android:exported="false" />

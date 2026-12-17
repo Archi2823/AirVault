@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "794681423072",
+    "project_id": "airvault-77b2e",
+    "storage_bucket": "airvault-77b2e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794681423072:android:b28f8ed12c44a80f230c85",
+        "android_client_info": {
+          "package_name": "com.archi.airvault"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAIUWWraoDbSdrI0CO8VifGJU0NsWfdFY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

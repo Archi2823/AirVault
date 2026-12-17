@@ -1,0 +1,8 @@
+<resources>
+    <color name="airvault_navy">#14263D</color>
+    <color name="airvault_orange">#F28C28</color>
+    <color name="airvault_background">#F5F6F8</color>
+    <color name="airvault_white">#FFFFFF</color>
+    <color name="airvault_text">#202B38</color>
+    <color name="airvault_muted">#7B8794</color>
+</resources>

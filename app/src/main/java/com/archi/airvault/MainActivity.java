@@ -101,6 +101,7 @@ public class MainActivity extends AppCompatActivity {
         authService.login(email, password)
                 .addOnSuccessListener(result -> checkUserRole())
                 .addOnFailureListener(exception -> {
+
                     setLoading(false, "Sign In");
 
                     Toast.makeText(
@@ -120,11 +121,12 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        String authenticatedEmail = authService.getCurrentUser() != null
-                && authService.getCurrentUser().getEmail() != null
-                ? authService.getCurrentUser().getEmail()
-                .trim().toLowerCase(Locale.ROOT)
-                : "";
+        String authenticatedEmail =
+                authService.getCurrentUser() != null
+                        && authService.getCurrentUser().getEmail() != null
+                        ? authService.getCurrentUser().getEmail()
+                        .trim().toLowerCase(Locale.ROOT)
+                        : "";
 
         boolean isAdmin = ADMIN_UID.equals(uid);
 
@@ -163,14 +165,7 @@ public class MainActivity extends AppCompatActivity {
 
                         openAdminDashboard();
 
-                    } else {
-
-                        if (!"customer".equalsIgnoreCase(role)) {
-                            rejectLogin(
-                                    "Your account is not authorized."
-                            );
-                            return;
-                        }
+                    } else if ("customer".equalsIgnoreCase(role)) {
 
                         sessionManager.saveUserSession(
                                 name != null ? name : "Customer",
@@ -179,6 +174,20 @@ public class MainActivity extends AppCompatActivity {
                         );
 
                         openCustomerDashboard();
+
+                    } else if ("warehouse_staff".equalsIgnoreCase(role)) {
+
+                        sessionManager.saveUserSession(
+                                name != null ? name : "Warehouse Staff",
+                                authenticatedEmail,
+                                "warehouse_staff"
+                        );
+
+                        openWarehouseStaffDashboard();
+
+                    } else {
+
+                        rejectLogin("Your account is not authorized.");
                     }
                 })
                 .addOnFailureListener(exception ->
@@ -190,7 +199,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void rejectLogin(String message) {
 
-        authService.logout();
+        sessionManager.clearSession();
 
         setLoading(false, "Sign In");
 
@@ -203,24 +212,24 @@ public class MainActivity extends AppCompatActivity {
 
     private void openAdminDashboard() {
 
-        Intent intent = new Intent(
-                MainActivity.this,
-                AdminDashboardActivity.class
-        );
-
-        intent.setFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK
-                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
-        );
-
-        startActivity(intent);
+        openDashboard(AdminDashboardActivity.class);
     }
 
     private void openCustomerDashboard() {
 
+        openDashboard(CustomerDashboardActivity.class);
+    }
+
+    private void openWarehouseStaffDashboard() {
+
+        openDashboard(WarehouseStaffDashboardActivity.class);
+    }
+
+    private void openDashboard(Class<?> activityClass) {
+
         Intent intent = new Intent(
                 MainActivity.this,
-                CustomerDashboardActivity.class
+                activityClass
         );
 
         intent.setFlags(
@@ -229,6 +238,7 @@ public class MainActivity extends AppCompatActivity {
         );
 
         startActivity(intent);
+        finish();
     }
 
     private void resetPassword() {
@@ -283,6 +293,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setLoading(boolean loading, String buttonText) {
+
         btnLogin.setEnabled(!loading);
         btnLogin.setText(buttonText);
     }

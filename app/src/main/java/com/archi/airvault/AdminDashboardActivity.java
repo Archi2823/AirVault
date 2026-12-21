@@ -1,4 +1,3 @@
-
 package com.archi.airvault;
 
 import android.content.Intent;
@@ -37,6 +36,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
     private MaterialCardView cardManageOrders;
     private MaterialCardView cardManageCustomers;
     private MaterialCardView cardAdminSettings;
+    private MaterialCardView cardManageStaff;
 
     private boolean isAdminVerified = false;
 
@@ -71,6 +71,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         cardManageOrders = findViewById(R.id.cardManageOrders);
         cardManageCustomers = findViewById(R.id.cardManageCustomers);
         cardAdminSettings = findViewById(R.id.cardAdminSettings);
+        cardManageStaff = findViewById(R.id.cardManageStaff);
 
         btnAdminLogout.setOnClickListener(v -> logoutAdmin());
 
@@ -102,6 +103,22 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         cardAdminSettings.setOnClickListener(v ->
                 showComingSoon("Admin Settings"));
+
+        cardManageStaff.setOnClickListener(v -> {
+            if (isAdminVerified) {
+                Intent intent = new Intent(
+                        AdminDashboardActivity.this,
+                        ManageStaffActivity.class
+                );
+                startActivity(intent);
+            } else {
+                Toast.makeText(
+                        AdminDashboardActivity.this,
+                        "Admin verification pending.",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        });
     }
     private void openOrderManagement() {
         if (!isAdminVerified) {
@@ -204,6 +221,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         cardManageOrders.setEnabled(enabled);
         cardManageCustomers.setEnabled(enabled);
         cardAdminSettings.setEnabled(enabled);
+        cardManageStaff.setEnabled(enabled);
 
         float alpha = enabled ? 1.0f : 0.5f;
 
@@ -213,6 +231,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         cardManageOrders.setAlpha(alpha);
         cardManageCustomers.setAlpha(alpha);
         cardAdminSettings.setAlpha(alpha);
+        cardManageStaff.setAlpha(alpha);
     }
 
     private void loadDashboardStatistics() {
